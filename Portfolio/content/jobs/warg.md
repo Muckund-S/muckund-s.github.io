@@ -5,7 +5,7 @@ location: Waterloo, ON
 startDate: Sep 2026
 endDate: Present
 logo: logo-warg.png
-order: 0
+order: 1
 tags: ["SolidWorks", "FEA", "Carbon Fiber", "3D Printing"]
 ---
 
