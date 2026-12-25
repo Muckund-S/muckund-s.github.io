@@ -3,7 +3,7 @@ title: "MX-01: Cessna 172-Inspired RC Trainer"
 subtitle: Solo design, analysis, build and flight test
 description: Designed from scratch in SolidWorks, analyzed in XFoil, XFLR5, and ANSYS Fluent, hand-built from EPS foam, and flight-tested over 12 flights. Solo project, 2 months, about $140 in components.
 category: Aerospace
-summary: "Designed, analyzed and flew a hand-built RC trainer: XFLR5 peak L/D ≈ 15, 12 test flights."
+summary: "Designed, analyzed and flew a hand-built RC trainer: XFLR5 peak L/D ≈ 16, 12 test flights."
 role: "Solo project: design, analysis, build and flight test."
 featured: true
 order: 1
@@ -15,7 +15,7 @@ videos:
   - youtube: dkwkGfQDkbQ
     title: MX-01 maiden test flight
 metrics:
-  - value: "≈ 15"
+  - value: "≈ 16"
     label: Wing peak L/D (XFLR5)
   - value: "0.80"
     label: Cruise CL @ 10 m/s
@@ -84,7 +84,7 @@ I took this aircraft from requirements to flight on my own: CAD, airfoil selecti
 <figcaption>The rectangular wing model in XFLR5.</figcaption>
 </figure>
 
-- Wing lift slope ≈ 0.077 per degree. Peak L/D ≈ 15.0 at α = 4° (CL ≈ 0.57).
+- Wing lift slope ≈ 0.077 per degree. Peak L/D ≈ 16 at α = 4° (CL ≈ 0.57).
 - At the 10 m/s cruise point (CL = 0.80, α ≈ 7°), L/D ≈ 14. Cruising at 11–12 m/s would put cruise at the peak.
 - Used the results to set a 2.3° wing mounting incidence that keeps the fuselage near level in cruise.
 
@@ -96,7 +96,7 @@ I ran 3D CFD on the wing alone and compared it against XFLR5.
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | 0.231 | 10.2 | TBD | TBD | TBD | TBD | TBD |
 | 2 | 0.411 | 14.1 | TBD | TBD | TBD | TBD | TBD |
-| 4 | 0.574 | 15.0 | TBD | TBD | TBD | TBD | TBD |
+| 4 | 0.574 | ≈ 16 | TBD | TBD | TBD | TBD | TBD |
 | 6 | 0.728 | 14.5 | TBD | TBD | TBD | TBD | TBD |
 | 8 | 0.873 | 13.3 | TBD | TBD | TBD | TBD | TBD |
 
