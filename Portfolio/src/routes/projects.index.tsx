@@ -9,7 +9,7 @@ export const Route = createFileRoute('/projects/')({
       {
         name: 'description',
         content:
-          'Aerospace design, analysis and fabrication projects by Muckund Sharma: an RC aircraft analyzed with XFoil, XFLR5 and ANSYS Fluent, a carbon-fiber landing gear with FEA, and composite compression testing.',
+          'Aerospace design, analysis and fabrication projects by Muckund Sharma: an RC aircraft analyzed with XFoil, XFLR5 and ANSYS Fluent, a carbon-fiber landing gear with FEA, a raked wingtip flown on a VTOL aircraft, and composite compression testing.',
       },
     ],
   }),

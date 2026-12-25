@@ -5,7 +5,7 @@ description: An Arduino that plays Chrome's dino game by itself. A photoresistor
 category: Robotics & Embedded
 summary: "An Arduino that plays the dino game on its own: it senses cacti with light, jumps with a servo, and calibrates itself in 0.5 s."
 role: "Solo project, covering the circuit, the mechanical mounting and the Arduino code."
-order: 8
+order: 9
 dates: Oct 2026
 image: trex-autoplayer.jpg
 youtube: pqEjfyg5scQ

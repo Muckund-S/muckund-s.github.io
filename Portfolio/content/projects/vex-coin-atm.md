@@ -5,7 +5,7 @@ description: A multi-user automated coin ATM built from VEX IQ parts, a laser-cu
 category: Robotics & Embedded
 summary: "Multi-user coin ATM run by a 700+ line C++ controller; 96.7% coin-detection accuracy."
 role: "Team of four: managed the build and the software integration."
-order: 4
+order: 5
 dates: Jan 2026 – Apr 2026
 image: atm-built-front.jpg
 youtube: sn-0u3_LIF4

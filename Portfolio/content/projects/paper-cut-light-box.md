@@ -5,7 +5,7 @@ description: A layered, laser-cut Back to the Future light box designed in Adobe
 category: Design & Fabrication
 summary: "Layered laser-cut light box with a hand-built pine frame, soldered LED circuit and a stand that holds its own battery."
 role: "Solo school project (Technological Design, Bur Oak Secondary School): design, fabrication and electronics."
-order: 7
+order: 8
 dates: Oct 2024 – Nov 2024
 image: lightbox-cover.jpg
 tags: ["Adobe Illustrator", "Laser Cutting", "AutoCAD", "Soldering", "Woodworking", "Circuit Design"]

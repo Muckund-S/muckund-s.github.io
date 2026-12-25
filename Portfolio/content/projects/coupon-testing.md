@@ -7,7 +7,7 @@ category: Materials
 summary: "Compression-tested six fiberglass laminates to ASTM D695; Airstone epoxy came out on top and was used for the Polaris fin plate stock."
 role: "Core airframe team member, Waterloo Rocketry."
 featured: true
-order: 3
+order: 4
 image: coupon-test.jpg
 problem:
   - Select a fiberglass laminate for the Polaris fin plate stock based on compression performance and material cost.
@@ -18,12 +18,16 @@ approach:
   - Developed a Python pipeline to convert load/displacement data into stress-strain curves and extract failure properties.
 result:
   - Generated quantitative compression data for six laminate configurations, enabling direct comparison of their mechanical performance.
+  - Peak stress ranged from about 60 to 270 MPa across the six laminates.
   - The Airstone epoxy laminate came out on top and was used for the Polaris fin plate stock.
+  - Polaris set the amateur liquid-fuel altitude record (63,497 ft, Launch Canada 2026).
 metrics:
   - value: "6"
     label: Laminates tested
   - value: "15 kN"
     label: Test system capacity
+  - value: "≈ 270 MPa"
+    label: Highest peak stress
 tags: ["Python", "Composites", "Machining", "ASTM D695", "Data Analysis"]
 ---
 
