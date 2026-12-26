@@ -25,7 +25,7 @@ function Home() {
             </span>
           </h1>
           <p className="wide mt-8 text-lg font-semibold text-white sm:text-xl">
-            Mechanical Engineer
+            Mechanical Engineering
           </p>
           <div className="mt-3 flex items-center gap-3">
             {profile.schoolLogo && (
