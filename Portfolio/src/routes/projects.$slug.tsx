@@ -2,6 +2,7 @@ import { Link, createFileRoute, notFound } from '@tanstack/react-router'
 import { useEffect, useState } from 'react'
 import { allProjects } from 'content-collections'
 import { ArrowLeft, ArrowRight, X } from 'lucide-react'
+import { ModelViewer } from '@/components/ModelViewer'
 import { VideoEmbed } from '@/components/VideoEmbed'
 import { SITE_URL, img, md } from '@/lib/site'
 
@@ -138,7 +139,16 @@ function ProjectPage() {
 
         <Media project={project} />
 
-        {project.image && (
+        {project.model && project.image && (
+          <ModelViewer
+            key={project.model}
+            file={project.model}
+            title={project.title}
+            poster={img(project.image)}
+          />
+        )}
+
+        {project.image && !project.model && (
           <img
             src={img(project.image)}
             alt={project.title}
