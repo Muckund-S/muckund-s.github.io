@@ -7,7 +7,6 @@ export const profile = {
   shortName: 'Muckund',
   role: 'Mechanical Engineering Student',
   school: 'University of Waterloo',
-  tagline: 'Driven to advance and redefine the next era of flight.',
   location: 'Waterloo, ON',
   email: 'm269shar@uwaterloo.ca',
   github: 'https://github.com/Muckund-S',

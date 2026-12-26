@@ -6,7 +6,7 @@ A personal mechanical engineering portfolio for Muckund Sharma, built with TanSt
 
 - **Routes** (`src/routes/`): `index.tsx` (Home), `projects.tsx`, `resume.tsx`, `contact.tsx`. `__root.tsx` renders the global `SiteHeader` (fixed glass navigation with the four tabs) and `SiteFooter`, and sets site-wide meta.
 - **Content** (`content/` and `content-collections.ts`): typed Markdown collections `projects`, `jobs`, and `education`. Each has an `order` field for sorting. A Markdown body is a short bullet list, rendered with `md()` from `src/lib/site.ts` and styled by the `.bullets` class.
-- **Site data** (`src/lib/site.ts`): the profile (name, tagline, LinkedIn, resume URL), stats, and skill groups. It also exports `img(file)`, which returns the path of a file in `public/img/`.
+- **Site data** (`src/lib/site.ts`): the profile (name, LinkedIn, resume URL), stats, and skill groups. It also exports `img(file)`, which returns the path of a file in `public/img/`.
 - **Components** (`src/components/`): `ProjectCard`, `ProjectDialog` (modal with project details), `SectionHeading`, header, and footer. `components/ui/` holds leftover shadcn primitives that are currently unused.
 - **Contact**: email, LinkedIn and resume links plus a form that opens the visitor's mail app (`mailto:`). It works on any static host.
 

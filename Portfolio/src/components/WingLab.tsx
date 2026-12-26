@@ -486,7 +486,7 @@ export function WingLab() {
     // Pulled up behind the hero and down behind the next section, so the air runs through the page
     <section
       ref={sectionRef}
-      className="pointer-events-none relative -mb-[22vh] -mt-[24vh] h-[250vh] lg:-mt-[42vh]"
+      className="pointer-events-none relative -mb-[22vh] -mt-[10vh] h-[250vh]"
       aria-label="Airflow around a wing at a rising angle of attack"
     >
       <div className="sticky top-0 h-screen min-h-[460px] w-full overflow-hidden">
