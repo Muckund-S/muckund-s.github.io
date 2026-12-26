@@ -10,7 +10,7 @@ export const Route = createFileRoute('/')({
 function Home() {
   return (
     <>
-      <section className="mx-auto grid min-h-[78vh] max-w-6xl content-center gap-12 px-6 pb-16 pt-32 lg:grid-cols-[1.35fr_1fr] lg:items-center">
+      <section className="relative z-10 mx-auto grid min-h-[78vh] max-w-6xl content-center gap-12 px-6 pb-16 pt-32 lg:grid-cols-[1.35fr_1fr] lg:items-center">
         <div className="fade-in">
           <h1 className="display text-[clamp(3.5rem,11vw,8.5rem)] font-extrabold leading-[0.92]">
             <span className="name-line">
@@ -87,8 +87,8 @@ function Home() {
 
       <WingLab />
 
-      <section className="mx-auto max-w-6xl px-6 py-24">
-        <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-8 md:p-14">
+      <section className="relative z-10 mx-auto max-w-6xl px-6 pb-24">
+        <div className="rounded-2xl border border-white/10 bg-ink-950/60 p-8 backdrop-blur-md md:p-14">
           <h2 className="display max-w-2xl text-3xl font-bold text-white md:text-5xl">
             Let's talk about what you're building.
           </h2>

@@ -1,4 +1,3 @@
-import { Link } from '@tanstack/react-router'
 import { useEffect, useRef, useState } from 'react'
 
 /**
@@ -27,7 +26,6 @@ for (let i = 0; i <= 180; i++) {
 const CHORD =
   Math.max(...outline.map((p) => p[0])) - Math.min(...outline.map((p) => p[0]))
 
-const DESIGN_AOA = 2.3 // MX-01 wing mounting incidence (deg)
 const AOA_START = 0
 const AOA_END = 19
 
@@ -199,11 +197,12 @@ const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v
 export function WingLab() {
   const sectionRef = useRef<HTMLElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
+  const liftRef = useRef<HTMLDivElement>(null)
+  const angleRef = useRef<HTMLDivElement>(null)
   const [aoa, setAoa] = useState(AOA_START)
 
   const cl = realLift(aoa)
   const stalled = stallFraction(aoa) > 0.02
-  const atDesign = Math.abs(aoa - DESIGN_AOA) < 0.35
 
   useEffect(() => {
     const section = sectionRef.current
@@ -253,10 +252,10 @@ export function WingLab() {
       canvas.width = Math.round(w * dpr)
       canvas.height = Math.round(h * dpr)
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
-      // Wing centred on the page, nudged up so the numbers fit underneath it
-      scale = Math.min(w / (w >= 1024 ? 9 : 6.2), h / 4.8)
+      // Wing centred on the screen; the numbers are attached to it
+      scale = Math.min(w / (w >= 1024 ? 8.4 : 5.8), h / 4.8)
       cx = w / 2
-      cy = h * 0.42
+      cy = h * 0.52
       worldL = cx / scale
       worldR = (w - cx) / scale
       halfH = Math.max(cy, h - cy) / scale
@@ -391,6 +390,16 @@ export function WingLab() {
       const c = realLift(current)
       const [ax, ay] = toScreen(-0.9 * ca, 0.9 * sa)
       const len = Math.min(Math.max(0, c) * scale * 0.8, h * 0.34)
+      // The numbers ride on the drawing: lift at the arrow tip, angle under the wing
+      if (liftRef.current) {
+        // At small angles the arrow is short, so keep the label clear of the wing itself
+        const ly = Math.min(ay - len - 14, cy - 0.36 * scale - 34)
+        liftRef.current.style.transform = `translate(${ax + 2}px, ${ly}px) translateY(-50%)`
+      }
+      if (angleRef.current) {
+        const [lx, ly] = toScreen(0, -0.62)
+        angleRef.current.style.transform = `translate(${lx}px, ${ly}px) translateX(-50%)`
+      }
       if (len > 6) {
         ctx.strokeStyle = '#f0452d'
         ctx.fillStyle = '#f0452d'
@@ -474,47 +483,30 @@ export function WingLab() {
   }, [])
 
   return (
-    <section ref={sectionRef} className="relative h-[200vh]" aria-label="Airflow around a wing at a rising angle of attack">
-      <div className="sticky top-[10vh] h-[80vh] min-h-[460px] w-full">
+    // Pulled up behind the hero and down behind the next section, so the air runs through the page
+    <section
+      ref={sectionRef}
+      className="pointer-events-none relative -mb-[22vh] -mt-[24vh] h-[250vh] lg:-mt-[42vh]"
+      aria-label="Airflow around a wing at a rising angle of attack"
+    >
+      <div className="sticky top-0 h-screen min-h-[460px] w-full overflow-hidden">
         <canvas
           ref={canvasRef}
           aria-hidden="true"
-          className="absolute inset-0 h-full w-full [mask-image:linear-gradient(to_bottom,transparent,#000_16%,#000_84%,transparent)]"
+          className="absolute inset-0 h-full w-full [mask-image:linear-gradient(to_bottom,transparent_14%,#000_44%,#000_70%,transparent)]"
         />
-
-        {/* Numbers sit bottom-centre, no box around them */}
-        <div className="pointer-events-none absolute inset-x-0 bottom-[4%] px-6 text-center">
-          <div className="flex items-end justify-center gap-10 sm:gap-16">
-            <div>
-              <p className="text-xs text-steel-400">Angle of attack</p>
-              <p className="display text-3xl font-extrabold text-white">{aoa.toFixed(1)}°</p>
-            </div>
-            <div>
-              <p className="text-xs text-steel-400">Lift coefficient</p>
-              <p className="display text-3xl font-bold text-sky-400">{cl.toFixed(2)}</p>
-            </div>
-          </div>
-          <p
-            className={`mx-auto mt-4 max-w-md text-xs leading-snug ${
-              stalled || atDesign ? 'text-burn-400' : 'text-steel-400'
-            }`}
-          >
-            {stalled
-              ? 'Stalled: the flow separates from the upper surface, lift peaks at CLmax and then drops (stylised).'
-              : atDesign
-                ? 'MX-01 wing mounting incidence: 2.3°.'
-                : 'Lift from the XFLR5 curve for the MX-01 wing (measured 0–8°, extended beyond). The wing stalls at the XFoil CLmax of 1.38.'}
+        <div ref={liftRef} className="absolute left-0 top-0 bg-[radial-gradient(closest-side,rgb(4_6_10/0.85),transparent)] px-4 py-3">
+          <p className="text-xs text-steel-300">Lift coefficient</p>
+          <p className="display text-3xl font-bold text-sky-400">{cl.toFixed(2)}</p>
+        </div>
+        <div
+          ref={angleRef}
+          className="absolute left-0 top-0 bg-[radial-gradient(closest-side,rgb(4_6_10/0.85),transparent)] px-6 py-3 text-center"
+        >
+          <p className={`text-xs ${stalled ? 'text-burn-400' : 'text-steel-300'}`}>
+            {stalled ? 'Stalled' : 'Angle of attack'}
           </p>
-          <p className="pointer-events-auto mt-2 text-xs text-steel-400">
-            Keep scrolling to pitch the wing up. The flow is drawn at the wing's effective angle (geometric angle minus downwash).{' '}
-            <Link
-              to="/projects/$slug"
-              params={{ slug: 'rc-aircraft' }}
-              className="text-sky-400 hover:text-white"
-            >
-              MX-01 write-up →
-            </Link>
-          </p>
+          <p className="display text-3xl font-extrabold text-white">{aoa.toFixed(1)}°</p>
         </div>
       </div>
     </section>
