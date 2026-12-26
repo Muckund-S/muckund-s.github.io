@@ -6,7 +6,7 @@ category: Aerospace
 summary: "A turbofan engine you can rotate and look inside, created for fun to learn about its components and how it functions."
 order: 4.5
 dates: Dec 2026
-image: turbofan-cover.jpg
+image: turbofan-exterior.jpg
 model: turbofan.glb
 tags: ["CAD", "Turbofan", "Propulsion", "Turbomachinery"]
 ---
@@ -15,10 +15,16 @@ tags: ["CAD", "Turbofan", "Propulsion", "Turbomachinery"]
 
 I created this for fun, and to learn more about the various components that make up a turbofan engine and how it functions.
 
+<div class="fig-row">
 <figure>
-<img src="/img/turbofan-isometric.jpg" alt="Isometric view of the turbofan engine with a quarter of the casing cut away, showing the fan, compressor, combustor, turbine and exhaust" loading="lazy" style="background: transparent" />
-<figcaption>Isometric view with a quarter of the casings cut away. Compressor rotors are teal and turbine rotors are orange.</figcaption>
+<img src="/img/turbofan-exterior.jpg" alt="Isometric view of the turbofan engine, showing the fan, the outer case and the exhaust" loading="lazy" />
+<figcaption>Isometric view of the full engine.</figcaption>
 </figure>
+<figure>
+<img src="/img/turbofan-section.jpg" alt="Section view of the turbofan engine, showing the fan, compressor, combustor, turbine and exhaust inside the casings" loading="lazy" />
+<figcaption>Section view. Compressor blades are teal, fuel injectors are yellow and turbine blades are green.</figcaption>
+</figure>
+</div>
 
 ## How it functions
 

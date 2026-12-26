@@ -80,9 +80,9 @@ export function ModelViewer({ file, title, poster }: { file: string; title: stri
       renderer.toneMapping = THREE.ACESFilmicToneMapping
       const pmrem = new THREE.PMREMGenerator(renderer)
       scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture
-      scene.environmentIntensity = 0.75
+      scene.environmentIntensity = 0.42
       pmrem.dispose()
-      const key = new THREE.DirectionalLight(0xffffff, 1.6)
+      const key = new THREE.DirectionalLight(0xffffff, 1.1)
       key.position.set(-6, 9, 9)
       scene.add(key)
 
@@ -223,7 +223,7 @@ export function ModelViewer({ file, title, poster }: { file: string; title: stri
       <div className="relative">
         <div
           ref={host}
-          className="relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-white/10 bg-gradient-to-b from-ink-700 to-ink-950 sm:aspect-[16/10]"
+          className="relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-white/10 bg-[radial-gradient(circle_at_center,#f7f7f7,#d6d6d6)] sm:aspect-[16/10]"
         >
           {status !== 'ready' && (
             <img src={poster} alt={title} className="absolute inset-0 h-full w-full !cursor-default object-cover" />
