@@ -9,6 +9,7 @@ role: "Mechanical design team member, Waterloo Aerial Robotics Group."
 featured: true
 order: 2
 image: gear-cover.jpg
+coverCenter: { x: 51, y: 55.2 }
 problem:
   - Design a lightweight landing gear assembly for Pegasus 1 while maintaining structural integrity under landing loads.
   - Incorporate a controlled breakaway feature to protect the aircraft structure during high-impact landings.

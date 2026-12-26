@@ -47,6 +47,7 @@ const projects = defineCollection({
     order: z.number(),
     featured: z.boolean().optional(),
     image: z.string().optional(),
+    coverCenter: z.object({ x: z.number(), y: z.number() }).optional(),
     dates: z.string(),
     model: z.string().optional(),
     video: z.string().optional(),
