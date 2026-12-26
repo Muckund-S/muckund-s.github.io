@@ -9,7 +9,7 @@ role: "Study author and tip designer, Waterloo Aerial Robotics Group."
 featured: true
 order: 3
 image: helios-cover.jpg
-coverCenter: { x: 49.8, y: 49.9 }
+coverPosition: 85% 50%
 problem:
   - Decide whether a wingtip device is worth adding to the Helios M2 VTOL aircraft.
   - Fit a GPS module inside the tip under a flush, removable lid.

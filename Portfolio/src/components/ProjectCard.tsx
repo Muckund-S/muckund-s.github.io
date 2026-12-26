@@ -4,32 +4,20 @@ import { img } from '@/lib/site'
 
 /**
  * One cover treatment for every project: same crop, same tone, same bottom fade.
- * With `coverCenter` (the middle of the subject, in % of the image) the whole subject is shown,
- * centered, over a blurred copy of the image instead of being cropped to fill.
+ * `cover` replaces `image` on the card; `coverPosition` picks the part that stays in view.
  */
 function Cover({ project, className }: { project: Project; className: string }) {
-  const center = project.coverCenter
-  const alt = `${project.title}: ${project.subtitle}`
+  const file = project.cover ?? project.image
   return (
     <div className={`relative overflow-hidden bg-ink-800 ${className}`}>
-      {project.image && (
-        <div className="absolute inset-0 [filter:saturate(0.92)_contrast(1.03)] transition-transform duration-500 group-hover:scale-[1.03]">
-          <img
-            src={img(project.image)}
-            alt={center ? '' : alt}
-            loading="lazy"
-            className={`h-full w-full object-cover ${center ? 'scale-125 blur-xl' : ''}`}
-          />
-          {center && (
-            <img
-              src={img(project.image)}
-              alt={alt}
-              loading="lazy"
-              className="absolute left-1/2 top-1/2 w-[108%] max-w-none [mask-image:linear-gradient(to_bottom,transparent,black_11%,black_97%,transparent)]"
-              style={{ transform: `translate(-${center.x}%, -${center.y}%)` }}
-            />
-          )}
-        </div>
+      {file && (
+        <img
+          src={img(file)}
+          alt={`${project.title}: ${project.subtitle}`}
+          loading="lazy"
+          style={{ objectPosition: project.coverPosition }}
+          className={`h-full w-full object-cover [filter:saturate(0.92)_contrast(1.03)] transition-transform duration-500 group-hover:scale-[1.03] ${project.cover ? 'absolute inset-0' : ''}`}
+        />
       )}
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink-950/55 via-transparent to-transparent" />
     </div>
